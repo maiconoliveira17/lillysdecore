@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lillys'Decore | Kit Festa na Mesa</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.png">
+    <style>
+        :root {
+            --pink: #e72f78;
+            --pink-dark: #9f1749;
+            --rose: #fff1f6;
+            --cream: #fff8ed;
+            --gold: #d89b28;
+            --ink: #351623;
+            --muted: #765265;
+            --green: #1faa59;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(231, 47, 120, 0.14), transparent 34rem),
+                linear-gradient(180deg, var(--cream) 0%, #fff 52%, var(--rose) 100%);
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            overflow: hidden;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgba(231, 47, 120, 0.16);
+            background: rgba(255, 248, 237, 0.92);
+            backdrop-filter: blur(14px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 76px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--pink-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.55rem, 3vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--pink), #ff78ad);
+            box-shadow: 0 8px 22px rgba(231, 47, 120, 0.28);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 8px;
+            color: var(--white);
+            background: var(--pink);
+            box-shadow: 0 12px 28px rgba(231, 47, 120, 0.25);
+            font-weight: 800;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        .button.whatsapp {
+            background: linear-gradient(135deg, #22c55e, #148843);
+            box-shadow: 0 12px 28px rgba(31, 170, 89, 0.25);
+        }
+
+        .hero {
+            position: relative;
+            padding: 56px 0 38px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.04fr 0.96fr;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 9px 14px;
+            border: 1px solid rgba(216, 155, 40, 0.5);
+            border-radius: 999px;
+            color: var(--pink-dark);
+            background: rgba(255, 255, 255, 0.75);
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--pink-dark);
+            font-size: clamp(3.2rem, 8vw, 7rem);
+            line-height: 0.9;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        .script {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--pink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.4rem, 6vw, 5rem);
+            font-style: italic;
+            text-transform: none;
+        }
+
+        .hero-copy {
+            max-width: 620px;
+            margin: 22px 0 0;
+            color: var(--muted);
+            font-size: clamp(1.08rem, 2vw, 1.35rem);
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .hero-card {
+            position: relative;
+            min-height: 520px;
+        }
+
+        .hero-photo {
+            width: min(470px, 100%);
+            margin-left: auto;
+            border: 8px solid var(--white);
+            border-radius: 8px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            box-shadow: 0 26px 70px rgba(91, 30, 57, 0.22);
+        }
+
+        .floating-badge {
+            position: absolute;
+            left: 0;
+            bottom: 28px;
+            width: min(280px, 78%);
+            padding: 18px;
+            border: 4px solid var(--white);
+            border-radius: 8px;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            box-shadow: 0 18px 38px rgba(159, 23, 73, 0.24);
+        }
+
+        .floating-badge strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .section {
+            padding: 58px 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            color: var(--pink-dark);
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .section-title p {
+            max-width: 500px;
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .includes {
+            display: grid;
+            grid-template-columns: 0.86fr 1.14fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .include-panel,
+        .promise-panel {
+            border-radius: 8px;
+            padding: 26px;
+            background: var(--white);
+            box-shadow: 0 18px 48px rgba(91, 30, 57, 0.1);
+        }
+
+        .include-panel h3,
+        .promise-panel h3 {
+            margin: 0 0 18px;
+            color: var(--pink);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+        }
+
+        .check-list {
+            display: grid;
+            gap: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #4b2635;
+            font-weight: 700;
+        }
+
+        .check {
+            display: grid;
+            flex: 0 0 28px;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--white);
+            background: var(--pink);
+            font-size: 1rem;
+        }
+
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .promise {
+            padding: 18px;
+            border: 1px solid rgba(231, 47, 120, 0.16);
+            border-radius: 8px;
+            background: var(--rose);
+        }
+
+        .promise span {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--gold);
+            font-size: 1.9rem;
+        }
+
+        .promise strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--pink-dark);
+            text-transform: uppercase;
+        }
+
+        .promise p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .theme-card {
+            overflow: hidden;
+            border: 4px solid var(--white);
+            border-radius: 8px;
+            background: var(--white);
+            box-shadow: 0 16px 38px rgba(91, 30, 57, 0.12);
+        }
+
+        .theme-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+        }
+
+        .theme-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 66px;
+            padding: 14px 16px;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .theme-label small {
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 0.76rem;
+        }
+
+        .band {
+            padding: 34px 0;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+        }
+
+        .band-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .band-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 72px;
+            padding: 10px 0;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .band-icon {
+            display: grid;
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+            place-items: center;
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            border-radius: 50%;
+            font-size: 1.55rem;
+        }
+
+        .cta {
+            padding: 54px 0 64px;
+        }
+
+        .cta-box {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 28px;
+            align-items: center;
+            padding: 30px;
+            border: 2px solid rgba(231, 47, 120, 0.18);
+            border-radius: 8px;
+            background: var(--white);
+            box-shadow: 0 18px 48px rgba(91, 30, 57, 0.1);
+        }
+
+        .cta h2 {
+            margin: 0 0 8px;
+            color: var(--pink-dark);
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .cta p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .contact-stack {
+            display: grid;
+            gap: 10px;
+            justify-items: end;
+            min-width: 300px;
+        }
+
+        .phone {
+            color: var(--pink-dark);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .social {
+            color: var(--muted);
+            font-weight: 800;
+        }
+
+        .footer {
+            padding: 22px 0;
+            color: var(--white);
+            background: #711436;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 900px) {
+            .nav {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 16px 0;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero-grid,
+            .includes,
+            .cta-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                min-height: auto;
+            }
+
+            .hero-photo {
+                width: 100%;
+            }
+
+            .floating-badge {
+                position: relative;
+                bottom: auto;
+                width: 100%;
+                margin-top: -34px;
+            }
+
+            .promise-grid,
+            .band-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                align-items: start;
+                flex-direction: column;
+            }
+
+            .contact-stack {
+                justify-items: start;
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .container {
+                width: min(100% - 22px, 1120px);
+            }
+
+            .nav-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .nav-link,
+            .button {
+                width: 100%;
+            }
+
+            .hero {
+                padding-top: 36px;
+            }
+
+            h1 {
+                font-size: 3.05rem;
+            }
+
+            .script {
+                font-size: 2.35rem;
+            }
+
+            .promise-grid,
+            .gallery,
+            .band-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-card img {
+                height: 250px;
+            }
+
+            .phone {
+                white-space: normal;
+            }
+
+            .cta-box {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <div class="container nav">
+                <a class="brand" href="#inicio" aria-label="Lillys'Decore">
+                    <span class="brand-mark">♥</span>
+                    <span>Lillys'Decore</span>
+                </a>
+                <div class="nav-actions">
+                    <a class="nav-link" href="#temas">Temas</a>
+                    <a class="nav-link" href="#kit">Kit inclui</a>
+                    <a class="button whatsapp" href="https://wa.me/5571987872410" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+            </div>
+        </header>
+
+        <main id="inicio">
+            <section class="hero">
+                <div class="container hero-grid">
+                    <div>
+                        <span class="eyebrow">Decorando momentos, criando memórias</span>
+                        <h1><span class="script">Kit festa</span>na mesa</h1>
+                        <p class="hero-copy">A festa perfeita, sem complicação: painel temático, arranjo de balões, peças decorativas, suportes, bandejas e montagem completa em Salvador.</p>
+                        <div class="hero-actions">
+                            <a class="button whatsapp" href="https://wa.me/5571987872410?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20do%20Kit%20Festa%20na%20Mesa." target="_blank" rel="noopener">Fazer orçamento</a>
+                            <a class="button" href="#temas">Ver temas</a>
+                        </div>
+                    </div>
+                    <div class="hero-card">
+                        <img class="hero-photo" src="img/WhatsApp Image 2026-06-16 at 13.38.04.jpeg" alt="Decoração rosa e dourada para chá de bebê feita pela Lillys'Decore">
+                        <div class="floating-badge">
+                            <strong>Prático • Completo • Personalizado</strong>
+                            <span>Personalizamos do seu jeito para aniversários, comemorações especiais e festas intimistas.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="kit">
+                <div class="container includes">
+                    <div class="include-panel">
+                        <h3>Kit inclui</h3>
+                        <ul class="check-list">
+                            <li><span class="check">✓</span> Painel temático</li>
+                            <li><span class="check">✓</span> Arranjo de balões</li>
+                            <li><span class="check">✓</span> Peças decorativas</li>
+                            <li><span class="check">✓</span> Suportes e bandejas</li>
+                            <li><span class="check">✓</span> Montagem completa</li>
+                        </ul>
+                    </div>
+                    <div class="promise-panel">
+                        <h3>Fazemos sua festa linda, organizada e cheia de personalidade</h3>
+                        <div class="promise-grid">
+                            <div class="promise">
+                                <span>↯</span>
+                                <strong>Montagem rápida</strong>
+                                <p>Uma solução prática para deixar a mesa pronta sem estresse.</p>
+                            </div>
+                            <div class="promise">
+                                <span>♡</span>
+                                <strong>Atendimento personalizado</strong>
+                                <p>Cada composição combina com o tema, idade e estilo da festa.</p>
+                            </div>
+                            <div class="promise">
+                                <span>★</span>
+                                <strong>Capricho em cada detalhe</strong>
+                                <p>Balões, peças e acabamentos pensados para encantar nas fotos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="temas">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Temas para todos os momentos</h2>
+                        <p>Do futebol ao chá de bebê, dos 15 anos aos aniversários intimistas, a decoração ganha a sua cara.</p>
+                    </div>
+                    <div class="gallery">
+                        <article class="theme-card">
+                            <img src="img/WhatsApp Image 2026-06-16 at 13.36.04 (1).jpeg" alt="Kit festa tema Vitória com balões vermelho e preto">
+                            <div class="theme-label"><span>Bahia</span><small>Futebol</small></div>
+                        </article>
+                        <article class="theme-card">
+                            <img src="img/WhatsApp Image 2026-06-16 at 13.38.05.jpeg" alt="Kit festa aniversário rosa e dourado">
+                            <div class="theme-label"><span>Aniversários</span><small>Rosa e dourado</small></div>
+                        </article>
+                        <article class="theme-card">
+                            <img src="img/WhatsApp Image 2026-06-16 at 13.38.04 (1).jpeg" alt="Decoração de gratidão com amarelo, branco e dourado">
+                            <div class="theme-label"><span>Comemorações</span><small>Especiais</small></div>
+                        </article>
+                        <article class="theme-card">
+                            <img src="img/WhatsApp Image 2026-06-16 at 13.36.04 (3).jpeg" alt="Kit festa tema Brasil com painel e balões verde e amarelo">
+                            <div class="theme-label"><span>Brasil</span><small>Futebol</small></div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="band" aria-label="Diferenciais">
+                <div class="container band-grid">
+                    <div class="band-item"><span class="band-icon">◌</span>Montagem rápida e prática</div>
+                    <div class="band-item"><span class="band-icon">♡</span>Atendimento personalizado</div>
+                    <div class="band-item"><span class="band-icon">✓</span>Qualidade e capricho</div>
+                    <div class="band-item"><span class="band-icon">$</span>Preço justo e acessível</div>
+                </div>
+            </section>
+
+            <section class="cta" id="contato">
+                <div class="container cta-box">
+                    <div>
+                        <h2>Faça já seu orçamento</h2>
+                        <p>Atendemos toda Salvador - BA. Conte a data, tema e idade da comemoração para receber uma proposta personalizada.</p>
+                    </div>
+                    <div class="contact-stack">
+                        <a class="phone" href="https://wa.me/5571987872410" target="_blank" rel="noopener">71 98787-2410</a>
+                        <span class="social">Instagram: Lillys'Decore • Facebook: Lillys'Decore</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            Você sonha, a gente decora! ♥
+        </footer>
+    </div>
+</body>
+</html>
